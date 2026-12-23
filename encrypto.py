@@ -12,7 +12,9 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import base64
 
-HELP_TEXT = """KULLANIM: python3 encript.py [SEÇENEKLER]
+location = os.path.abspath(__file__)
+
+HELP_TEXT = f"""KULLANIM: python3 {location} [SEÇENEKLER]
 
 Şifreleme uygulaması. Dosya, dizin veya metin şifreler.
 
@@ -26,12 +28,12 @@ SEÇENEKLER:
   -z, --zip             Çıktıyı .zip arşivine alır.
 
 ÖRNEKLER:
-  python3 encript.py -k mypassword -f /path/file.txt
-  python3 encript.py -k mypassword -f /path/folder
-  python3 encript.py -k mypassword -t "merhaba dünya"
-  python3 encript.py -k mypassword -f /path/file.txt -d
-  python3 encript.py -k mypassword -t "abc" -s /tmp/encrypted.txt
-  python3 encript.py -k mypassword -f /path/file.txt -z
+  python3 {location} -k mypassword -f /path/file.txt
+  python3 {location} -k mypassword -f /path/folder
+  python3 {location} -k mypassword -t "merhaba dünya"
+  python3 {location} -k mypassword -f /path/file.txt -d
+  python3 {location} -k mypassword -t "abc" -s /tmp/encrypted.txt
+  python3 {location} -k mypassword -f /path/file.txt -z
 
 NOT: -k parametresi zorunludur. Anahtar olmadan şifreleme yapılamaz."""
 
@@ -272,11 +274,11 @@ def main():
 
     if args.key is None:
         parser.error("Anahtar gerekli. -k/--key parametresini belirtin.\n"
-                     "Yardım için: python3 encript.py -h")
+                     f"Yardım için: python3 {location} -h")
 
     if args.text is None and args.file is None:
         print("HATA: Dosya (-f) veya metin (-t) parametresi gerekli.")
-        print("Yardım için: python3 encript.py -h")
+        print(f"Yardım için: python3 {location} -h")
         sys.exit(1)
 
     if args.text is not None:
